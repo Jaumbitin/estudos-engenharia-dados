@@ -1,17 +1,27 @@
-# Aula 01 — SQL: Agregação
+# Aula 01 — SQL: agregação com GROUP BY e HAVING
 
-Funções: `COUNT`, `SUM`, `AVG`, `MIN` e `MAX`.
+## Problema
+Quais lojas venderam mais de 10.000 no total, da maior para a menor?
 
+## Dados
+Tabela `vendas` com 4 colunas (`id`, `loja`, `data` e `valor`) e 4 linhas de exemplo.
+O script que cria a tabela está em [`consulta_vendas.sql`](consulta_vendas.sql).
+
+## Consulta
 ```sql
-SELECT status, COUNT(*) AS quantidade
-FROM pedidos
-GROUP BY status;
+SELECT loja, SUM(valor) AS total
+FROM vendas
+GROUP BY loja
+HAVING SUM(valor) > 10000
+ORDER BY total DESC;
 ```
 
-`WHERE` filtra antes do agrupamento. `HAVING` filtra depois.
+## Resultado
+| loja | total |
+|------|-------|
+| A    | 13000 |
+| C    | 12000 |
 
-## O que foi feito em `consulta_vendas.sql`
-
-Foi criada uma consulta para resumir os pedidos por status. A função `COUNT(*)` conta quantos pedidos existem em cada status, e o `GROUP BY status` reúne os registros com o mesmo status para que a contagem seja apresentada separadamente.
-
-Também foi demonstrada a diferença entre `WHERE`, usado para filtrar os pedidos antes da agregação, e `HAVING`, usado para filtrar os resultados depois do agrupamento.
+## O que aprendi
+- WHERE: filtra linhas antes do GROUP BY.
+- HAVING: filtra grupos depois do GROUP BY, isso quer dizer que para você fazer uma seleção do SUM é só depois do GROUP BY usando o HAVING.
