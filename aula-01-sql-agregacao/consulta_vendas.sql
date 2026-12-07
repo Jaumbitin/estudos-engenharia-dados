@@ -9,11 +9,8 @@ INSERT INTO vendas VALUES
   (3, 'A', '2026-11-02', 7000),
   (4, 'C', '2026-11-02', 12000);
 
--- Usei o having para filtrar os resultados após a agregação,
--- garantindo que apenas as lojas com vendas totais superiores a 10.000 sejam exibidas
--- A cláusula ORDER BY é usada para ordenar os resultados pelo total de vendas em ordem decrescente, 
--- facilitando a visualização das lojas com maior desempenho.
--- Quais lojas venderam mais de 10.000 no total, da maior para a menor? 
+-- Soma as vendas por loja, filtra os grupos acima de 10.000
+-- com HAVING e ordena do maior total para o menor
 SELECT loja, SUM(valor) AS total
 FROM vendas
 GROUP BY loja
