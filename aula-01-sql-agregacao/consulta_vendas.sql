@@ -1,6 +1,6 @@
--- Aula 01 - SQL - Agregação
--- Consulta de vendas por loja com agregação e filtragem
--- Cria uma tabela de exemplo chamada "vendas" e insere alguns registros de vendas. Em seguida, realiza uma consulta para agrupar as vendas por loja, calcular o total de vendas por loja, filtrar apenas as lojas com vendas totais superiores a 10.000 e ordenar os resultados pelo total de vendas em ordem decrescente.
+-- Aula 01 - SQL: agregação
+-- Pergunta: quais lojas venderam mais de 10.000 no total,
+-- da maior para a menor?
 
 CREATE TABLE vendas (id INTEGER, loja TEXT, data TEXT, valor INTEGER);
 INSERT INTO vendas VALUES
